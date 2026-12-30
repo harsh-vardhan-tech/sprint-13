@@ -1,107 +1,78 @@
-# TaskMatrix — Agile Project Management Platform
+# TaskMatrix
 
-**Capstone Track:** Fullstack Developer  
-**Repository:** `prodesk-capstone-taskmatrix`  
-**Owner:** Harsh Vardhan (`PDIT-INT-1260`)
+TaskMatrix is an agile project management and Kanban workspace for software teams. It helps teams manage projects, assign tasks across board columns, track priorities and deadlines, and follow recent changes in an activity feed.
 
----
+- **Track:** Fullstack Developer
+- **Author:** Harsh Vardhan
 
-## 1. High-Level Overview
+## Tech Stack
 
-**TaskMatrix** is an agile project and sprint management workspace built for software teams. It replaces scattered spreadsheets and manual status check-ins with a role-based Kanban board, task assignment, priority tagging, deadline monitoring, and a live project activity feed.
+| Area | Choice |
+| :--- | :--- |
+| Frontend | Next.js 14 (App Router), TypeScript, Tailwind CSS, Shadcn UI |
+| Backend | Next.js Route Handlers, Zod validation |
+| Database | MongoDB Atlas, Mongoose |
+| Auth | Session cookies (JWT), bcrypt password hashing |
+| Scheduled Jobs | Vercel Cron (`/api/cron/deadlines`) |
+| AI (Phase 3) | Google Gemini API for task summaries |
+| Hosting | Vercel |
 
-This repository contains the **Sprint 13 Architectural Blueprint** (PRD, Wireframes, Database ERD, System Architecture, and Prompt Log) ahead of MVP implementation in Sprint 14.
+## Core Features (Prioritized)
 
----
+### P0: MVP (Week 1 / Sprint 14)
+1. User registration and login with role support (`ADMIN` and `MEMBER`).
+2. Project creation with a short key (such as `TM`) and member assignment.
+3. Kanban task CRUD across four columns: `TODO`, `IN_PROGRESS`, `IN_REVIEW`, and `DONE`.
 
-## 2. Tech Stack
+### P1: Workflow & CRUD Completion (Week 2 / Sprint 15)
+1. Drag-and-drop card movement with saved column `order` via `PATCH /api/tasks/[id]/move`.
+2. Search and filter controls by priority (`LOW`, `MEDIUM`, `HIGH`) and assignee.
+3. Automatic project activity feed stored in `activity_logs`.
+4. Daily cron job checking upcoming and overdue task deadlines.
 
-| Layer | Technology | Purpose |
-| :--- | :--- | :--- |
-| **Frontend Framework** | Next.js 14 (App Router) + TypeScript | SSR/CSR pages, layouts, and route handlers |
-| **Styling & UI Kit** | Tailwind CSS + Shadcn UI | Responsive desktop & mobile component system |
-| **Backend / API** | Next.js Route Handlers + Zod | Validated REST endpoints & role-based access middleware |
-| **Database** | MongoDB Atlas + Mongoose | Persistent document storage across 4 normalized collections |
-| **Auth & Security** | JWT HTTP-only Session Cookies + bcrypt | Role-based access control (`ADMIN` / `MEMBER`) |
-| **Scheduled Jobs** | Vercel Cron (`/api/cron/deadlines`) | Daily deadline checks for overdue and upcoming tasks |
-| **AI (Sprint 16)** | Google Gemini API | Task summary & subtask suggestions |
-| **Deployment** | Vercel (Hobby Free Tier) | Unified hosting for UI, API routes, and cron triggers |
+### P2: AI & Deployment Polish (Weeks 3-4 / Sprints 16-17)
+1. Optional Gemini API summary and subtask suggestions on the task details screen.
+2. GitHub Actions lint/test checks and final production release on Vercel.
 
----
+## Planned API Endpoints
 
-## 3. Prioritized Core Features
-
-### P0 — Mandatory MVP (Sprint 14)
-- **Authentication & Role Management:** Register/login with hashed passwords (`bcrypt`) and `ADMIN` vs `MEMBER` permissions.
-- **Project Workspaces:** Create projects with a short key (e.g., `TM`), invite members, and switch active workspaces.
-- **Kanban Task Board:** Create, read, update, and soft/hard delete tasks across 4 columns (`TODO`, `IN_PROGRESS`, `IN_REVIEW`, `DONE`).
-
-### P1 — Full CRUD & Workflow Polish (Sprint 15)
-- **Drag-and-Drop Column Ordering:** Persist column transitions and card `order` atomically via `PATCH /api/tasks/[id]/move`.
-- **Priority Tagging & Filtering:** Filter tasks by priority (`LOW`, `MEDIUM`, `HIGH`), assignee, and search query.
-- **Activity Feed:** Automatically record `activity_logs` entries whenever tasks are created, assigned, or moved.
-- **Deadline Cron Job:** Flag overdue tasks (`dueDate < now` and `status !== DONE`) on scheduled runs.
-
-### P2 — AI Integration & CI/CD (Sprints 16–17)
-- **AI Task Assistant (Sprint 16):** Summarize long issue descriptions and propose checklist subtasks via Gemini API.
-- **CI/CD & Production Hardening (Sprint 17):** GitHub Actions lint/test checks, automated Vercel previews, and final production release.
-
----
-
-## 4. Planned REST API Endpoints
-
-| Endpoint | Method | Auth / Role | Description |
+| Endpoint | Method | Access | Purpose |
 | :--- | :--- | :--- | :--- |
-| `/api/auth/register` | `POST` | Public | Create user account (`ADMIN` or `MEMBER`) |
-| `/api/auth/login` | `POST` | Public | Verify credentials and issue session cookie |
-| `/api/projects` | `GET`, `POST` | Authenticated | List user's projects or create a new workspace |
-| `/api/projects/[id]` | `GET`, `PATCH`, `DELETE` | `ADMIN` (write) | Fetch project details, manage members, or archive |
-| `/api/tasks` | `GET`, `POST` | Member | Query tasks by `projectId` / filters or create task |
-| `/api/tasks/[id]` | `GET`, `PATCH`, `DELETE` | Member / Admin | View, edit fields, or delete a task |
-| `/api/tasks/[id]/move` | `PATCH` | Member | Update task `status` & `order` and log activity |
-| `/api/activity` | `GET` | Member | Fetch recent `activity_logs` for a project |
-| `/api/cron/deadlines` | `GET` | Cron Secret | Daily scan for tasks due within 24 hours |
+| `/api/auth/register` | `POST` | Public | Register a new user account |
+| `/api/auth/login` | `POST` | Public | Sign in and set session cookie |
+| `/api/projects` | `GET`, `POST` | Signed in | List user projects or create one |
+| `/api/projects/[id]` | `GET`, `PATCH`, `DELETE` | Project Admin | View, update, or archive a project |
+| `/api/tasks` | `GET`, `POST` | Member | Fetch filtered tasks or add a task |
+| `/api/tasks/[id]` | `GET`, `PATCH`, `DELETE` | Member / Admin | Read, update, or remove a task |
+| `/api/tasks/[id]/move` | `PATCH` | Member | Move task column/order and log event |
+| `/api/activity` | `GET` | Member | Load recent activity for a project |
+| `/api/cron/deadlines` | `GET` | Cron secret | Flag tasks nearing or past due date |
 
----
+## UI/UX Wireframes
 
-## 5. UI/UX Wireframes (Desktop & Mobile)
+Wireframes cover four viewports across desktop and mobile (`390px`).  
+Figma File: `Add public Figma share link here`
 
-> **Figma Public Link:** `[Add your public Figma link here before submitting]`  
-> *(Wireframe exports generated for all 4 core viewports are embedded below.)*
-
-### 5.1 Auth & Role Onboarding
+### Auth & Role Onboarding
 ![Auth Wireframe](docs/wireframes/01-auth.png)
 
-### 5.2 Main Kanban Dashboard
+### Main Kanban Dashboard
 ![Kanban Dashboard Wireframe](docs/wireframes/02-kanban-dashboard.png)
 
-### 5.3 Task Details & Assignment View
+### Task Details & Assignment View
 ![Task Details Wireframe](docs/wireframes/03-task-details.png)
 
-### 5.4 Mobile Responsive Viewports (`390px`)
+### Mobile Viewports
 ![Mobile Responsive Wireframe](docs/wireframes/04-mobile-view.png)
 
----
+## Database Schema (ERD) & System Architecture
 
-## 6. Database Schema (ERD) & System Architecture
-
-### 6.1 MongoDB Entity Relationship Diagram
 ![TaskMatrix MongoDB ERD](docs/erd-diagram.png)
 
-#### Collections Summary
-1. **`users`**: `_id`, `name`, `email` (unique), `passwordHash`, `role` (`ADMIN | MEMBER`), `avatarUrl`, `createdAt`
-2. **`projects`**: `_id`, `key`, `name`, `description`, `ownerId` (`Ref: users`), `memberIds[]` (`Ref: users[]`), `createdAt`
-3. **`tasks`**: `_id`, `projectId` (`Ref: projects`, indexed), `title`, `description`, `status` (`TODO | IN_PROGRESS | IN_REVIEW | DONE`), `priority` (`LOW | MEDIUM | HIGH`), `assigneeId` (`Ref: users`), `dueDate`, `order`, `createdAt`
-4. **`activity_logs`**: `_id`, `projectId` (`Ref: projects`), `taskId` (`Ref: tasks`), `actorId` (`Ref: users`), `action`, `summary`, `createdAt`
+### Collections
+- `users`: `_id`, `name`, `email` (unique), `passwordHash`, `role` (`ADMIN | MEMBER`), `avatarUrl`, `createdAt`
+- `projects`: `_id`, `key`, `name`, `description`, `ownerId` (ref `users`), `memberIds` (ref `users[]`), `createdAt`
+- `tasks`: `_id`, `projectId` (ref `projects`), `title`, `description`, `status` (`TODO | IN_PROGRESS | IN_REVIEW | DONE`), `priority` (`LOW | MEDIUM | HIGH`), `assigneeId` (ref `users`), `dueDate`, `order`, `createdAt`
+- `activity_logs`: `_id`, `projectId` (ref `projects`), `taskId` (ref `tasks`), `actorId` (ref `users`), `action`, `summary`, `createdAt`
 
-### 6.2 System Architecture Diagram
 ![TaskMatrix System Architecture](docs/architecture-diagram.png)
-
----
-
-## 7. 4-Week Execution Roadmap
-
-- **Sprint 14 (MVP):** Auth/RBAC, Project workspace creation, and core Kanban Task CRUD connected to MongoDB Atlas.
-- **Sprint 15 (Workflow):** Drag-and-drop persistence, search/priority filters, activity feed, and deadline cron handler.
-- **Sprint 16 (AI & Polish):** Gemini API task summarization, optimistic UI updates, loading skeletons, and accessibility pass.
-- **Sprint 17 (Go-Live):** GitHub Actions CI checks, ESLint/Jest test suite, environment hardening, and Vercel production launch.
