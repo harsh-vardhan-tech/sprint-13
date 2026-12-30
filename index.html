@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskMatrix — Sprint 13 Architecture Blueprint</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #111827;
+        background: #f3f4f6;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 32px 16px 48px;
+      }
+      header {
+        background: #111827;
+        color: #ffffff;
+        padding: 28px 24px;
+        border-radius: 10px;
+        margin-bottom: 24px;
+      }
+      header h1 { margin: 0 0 6px; font-size: 1.8rem; }
+      header p { margin: 0; color: #d1d5db; font-size: 0.95rem; }
+      section {
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+      h2 { margin: 0 0 12px; font-size: 1.25rem; }
+      h3 { margin: 16px 0 8px; font-size: 1rem; color: #374151; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      th { background: #f9fafb; font-weight: 600; }
+      img {
+        width: 100%;
+        height: auto;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        display: block;
+      }
+      .wire-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      code {
+        background: #f3f4f6;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.88em;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1>TaskMatrix — Capstone Architecture Blueprint</h1>
+        <p>Fullstack Track &middot; PRD, Wireframes, MongoDB ERD &amp; System Architecture (Sprint 13)</p>
+      </header>
+
+      <section>
+        <h2>Overview &amp; Tech Stack</h2>
+        <p>
+          <strong>TaskMatrix</strong> is an agile project management and Kanban workspace for software teams,
+          supporting role-based access control, drag-and-drop task boards, priority tags, deadline cron alerts,
+          and an activity feed.
+        </p>
+        <table>
+          <thead>
+            <tr><th>Area</th><th>Technology</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Frontend</td><td>Next.js 14 (App Router), TypeScript, Tailwind CSS, Shadcn UI</td></tr>
+            <tr><td>Backend &amp; API</td><td>Next.js Route Handlers, Zod validation, JWT Session Auth</td></tr>
+            <tr><td>Database</td><td>MongoDB Atlas + Mongoose (4 normalized collections)</td></tr>
+            <tr><td>Jobs &amp; Hosting</td><td>Vercel Cron (<code>/api/cron/deadlines</code>) &amp; Vercel</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Prioritized Features</h2>
+        <h3>P0: MVP (Sprint 14)</h3>
+        <ul>
+          <li>User registration &amp; login with role permissions (<code>ADMIN</code> / <code>MEMBER</code>)</li>
+          <li>Project workspace creation and team member assignment</li>
+          <li>Kanban task CRUD across <code>TODO</code>, <code>IN_PROGRESS</code>, <code>IN_REVIEW</code>, <code>DONE</code></li>
+        </ul>
+        <h3>P1: Workflow Completion (Sprint 15)</h3>
+        <ul>
+          <li>Drag-and-drop column ordering via <code>PATCH /api/tasks/[id]/move</code></li>
+          <li>Priority (<code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code>) and assignee filters</li>
+          <li>Project activity feed (<code>activity_logs</code>) and daily deadline cron checks</li>
+        </ul>
+        <h3>P2: AI &amp; CI/CD (Sprints 16–17)</h3>
+        <ul>
+          <li>Gemini API task summary suggestions and GitHub Actions CI/CD</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>UI/UX Wireframes</h2>
+        <div class="wire-grid">
+          <div>
+            <h3>1. Auth &amp; Role Onboarding</h3>
+            <img src="docs/wireframes/01-auth.png" alt="Auth Wireframe" />
+          </div>
+          <div>
+            <h3>2. Main Kanban Dashboard</h3>
+            <img src="docs/wireframes/02-kanban-dashboard.png" alt="Kanban Dashboard Wireframe" />
+          </div>
+          <div>
+            <h3>3. Task Details &amp; Assignment</h3>
+            <img src="docs/wireframes/03-task-details.png" alt="Task Details Wireframe" />
+          </div>
+          <div>
+            <h3>4. Mobile Responsive View (390px)</h3>
+            <img src="docs/wireframes/04-mobile-view.png" alt="Mobile Responsive Wireframe" />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Database Schema (ERD) &amp; System Architecture</h2>
+        <h3>MongoDB Entity Relationship Diagram</h3>
+        <img src="docs/erd-diagram.png" alt="TaskMatrix MongoDB ERD" />
+        <h3>System Architecture Diagram</h3>
+        <img src="docs/architecture-diagram.png" alt="TaskMatrix System Architecture" />
+      </section>
+    </main>
+  </body>
+</html>
